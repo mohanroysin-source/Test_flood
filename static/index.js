@@ -1,4 +1,3 @@
-
 const $ = (selector) => document.querySelector(selector);
 
 const $$ = (selector) => [
@@ -184,6 +183,8 @@ document.addEventListener("keydown", event => {
 });
 
 // START ALERT REPLAY
+let replayInterval = null;
+
 $("#startReplay").addEventListener("click", () => {
 
   const status = $("#replayStatus");
@@ -198,11 +199,13 @@ $("#startReplay").addEventListener("click", () => {
 
   ];
 
+  clearInterval(replayInterval);
+
   let index = 0;
 
   status.textContent = steps[index];
 
-  const interval = setInterval(() => {
+  replayInterval = setInterval(() => {
 
     index++;
 
@@ -212,7 +215,7 @@ $("#startReplay").addEventListener("click", () => {
 
     } else {
 
-      clearInterval(interval);
+      clearInterval(replayInterval);
 
       status.textContent =
         "Replay complete · This was simulated data.";
@@ -233,14 +236,63 @@ $("#locationButton").addEventListener("click", () => {
 });
 
 // DARK / LIGHT MODE
-$("#themeToggle").addEventListener("click", () => {
+const themeToggle = $("#toggle");
 
-  document.body.classList.toggle("light-mode");
+function applyTheme(light) {
 
-  $("#themeToggle").textContent =
-    document.body.classList.contains("light-mode")
-      ? "☀"
-      : "☾";
+  document.body.classList.toggle("light-mode", light);
+
+  themeToggle.checked = light;
+}
+
+themeToggle.addEventListener("change", () => {
+
+  applyTheme(themeToggle.checked);
+
+  try {
+    localStorage.setItem(
+      "floodguard-theme",
+      themeToggle.checked ? "light" : "dark"
+    );
+  } catch (error) {
+    // Storage can be blocked by the browser. The theme still works.
+  }
+
+});
+
+try {
+  applyTheme(localStorage.getItem("floodguard-theme") === "light");
+} catch (error) {
+  applyTheme(false);
+}
+
+// VOLUNTEER PANEL
+const volunteerForm = $("#volunteerForm");
+let volunteerCount = Number($("#volunteerCount").textContent) || 0;
+
+volunteerForm.addEventListener("submit", event => {
+
+  event.preventDefault();
+
+  const name = $("#volunteerName").value.trim();
+  const locality = $("#volunteerLocality").value.trim();
+  const status = $("#volunteerStatus");
+
+  if (!name || !locality) {
+    status.textContent = "Please enter your name and locality.";
+    return;
+  }
+
+  volunteerCount++;
+
+  $("#volunteerCount").textContent = volunteerCount;
+  $("#volunteerStat").textContent =
+    String(volunteerCount).padStart(2, "0");
+
+  status.textContent =
+    `Thank you, ${name}! You are registered for ${locality} (demo).`;
+
+  volunteerForm.reset();
 
 });
 
@@ -258,4 +310,3 @@ $("#lastUpdated").textContent =
     month: "short",
     year: "numeric"
   });
-

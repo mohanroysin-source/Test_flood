@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FloodGuard Dashboard</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
@@ -123,7 +122,7 @@
       <article class="stat-card purple">
         <span class="stat-icon">♟</span>
         <div>
-          <strong>12</strong>
+          <strong id="volunteerStat">12</strong>
           <small>Registered Volunteers</small>
         </div>
       </article>
@@ -138,6 +137,7 @@
 
         <div class="panel-heading">
           <h3>🗺 Flood Situation Map</h3>
+          <a class="map-open-link" href="/map" target="_blank" rel="noopener">Open full map ↗</a>
 
           <div class="map-tabs">
             <button class="map-tab active" data-layer="zones">Flood Zones</button>
@@ -330,6 +330,33 @@
 
     </section>
 
+    <!-- VOLUNTEER PANEL -->
+    <section class="panel volunteer-panel" id="volunteers">
+
+      <div class="section-heading">
+        <h3>♟ Volunteer Panel</h3>
+        <span class="volunteer-count">
+          <strong id="volunteerCount">12</strong> registered volunteers
+        </span>
+      </div>
+
+      <p class="volunteer-intro">
+        Join your neighbourhood response team. This is a demo form —
+        nothing is sent to a server.
+      </p>
+
+      <form class="volunteer-form" id="volunteerForm">
+        <input type="text" id="volunteerName" placeholder="Your name" required>
+        <input type="text" id="volunteerLocality" placeholder="Locality (e.g. Sector 4)" required>
+        <button class="btn btn-primary" type="submit">
+          Join as Volunteer
+        </button>
+      </form>
+
+      <p class="volunteer-status" id="volunteerStatus" role="status"></p>
+
+    </section>
+
     <footer id="about">
       FloodGuard Demo Interface · Always follow verified government advisories.
     </footer>
@@ -369,6 +396,6 @@
   </div>
 </div>
 
-<script src="script.js"></script>
+<script src="{{ url_for('static', filename='index.js') }}"></script>
 </body>
 </html>

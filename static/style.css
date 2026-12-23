@@ -221,8 +221,8 @@ button {
 /*toggle buttone*/
 .toggle {
   position: relative;
-  width: 30px;
-  height: 20px;
+  width: 34px;
+  height: 18px;
   display: inline-block;
 }
 
@@ -234,7 +234,7 @@ button {
   position: absolute;
   inset: 0;
   background: #475569;
-  border-radius:50%;
+  border-radius: 18px;
   cursor: pointer;
   transition: 0.4s;
 }
@@ -242,8 +242,8 @@ button {
 .slider::before {
   content: "";
   position: absolute;
-  width: 5px;
-  height: 5px;
+  width: 10px;
+  height: 10px;
   left: 4px;
   bottom: 4px;
   background: white;
@@ -256,7 +256,7 @@ input:checked + .slider {
 }
 
 input:checked + .slider::before {
-  transform: translateX(36px);
+  transform: translateX(16px);
 }/*toggle button end*/
 .location-pill,
 .icon-button,
@@ -982,6 +982,242 @@ footer {
   background: #fff;
   color: #10223b;
   border-color: #c9d8e9;
+}
+
+/* VOLUNTEER PANEL */
+
+.volunteer-panel {
+  margin-top: 12px;
+  padding: 12px 14px;
+}
+
+.volunteer-count {
+  font-size: 9px;
+  color: #91a5c0;
+}
+
+.volunteer-count strong {
+  color: #45aaff;
+  font-size: 12px;
+}
+
+.volunteer-intro {
+  font-size: 10px;
+  color: #aebbd0;
+  margin: 8px 0 10px;
+}
+
+.volunteer-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.volunteer-form input {
+  flex: 1 1 160px;
+  background: #071426;
+  border: 1px solid #2a4468;
+  border-radius: 18px;
+  padding: 8px 12px;
+  color: var(--text);
+  font: inherit;
+  font-size: 10px;
+}
+
+.volunteer-form input::placeholder {
+  color: #7b8fa9;
+}
+
+.volunteer-form input:focus {
+  outline: none;
+  border-color: #188cff;
+}
+
+.volunteer-form .btn {
+  border: 0;
+  cursor: pointer;
+}
+
+.volunteer-status {
+  font-size: 10px;
+  color: #18d78b;
+  margin: 8px 0 0;
+  min-height: 14px;
+}
+
+.map-open-link {
+  font-size: 9px;
+  color: #45aaff;
+  white-space: nowrap;
+}
+
+.panel-heading {
+  flex-wrap: wrap;
+}
+
+/* LIGHT MODE OVERRIDES */
+
+.light-mode .sidebar {
+  color: #f4f7ff;
+}
+
+.light-mode .live-status {
+  color: #51637c;
+}
+
+.light-mode .live-status b {
+  color: #07996b;
+}
+
+.light-mode .location-pill,
+.light-mode .avatar {
+  background: #ffffff;
+  border-color: #c9d8e9;
+  color: #10223b;
+}
+
+.light-mode .btn-primary {
+  color: #ffffff;
+}
+
+.light-mode .btn-outline {
+  background: #ffffff;
+  border-color: #9fb6d1;
+  color: #10223b;
+}
+
+.light-mode .hero-description {
+  color: #33475f;
+}
+
+.light-mode .hero-visual {
+  background:
+    linear-gradient(90deg, #eaf1fa 0%, transparent 65%),
+    url("https://images.unsplash.com/photo-1547683905-f686c993aae5?auto=format&fit=crop&w=1600&q=85")
+    center / cover;
+}
+
+.light-mode .hero-slogan {
+  color: #ffffff;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.55);
+}
+
+.light-mode .stat-card {
+  color: #10223b;
+}
+
+.light-mode .stat-card.red {
+  background: #fff1f3;
+  border-color: #f5b8c0;
+}
+
+.light-mode .stat-card.blue {
+  background: #eef6ff;
+  border-color: #b8d6f7;
+}
+
+.light-mode .stat-card.green {
+  background: #ecfaf5;
+  border-color: #a9e2cf;
+}
+
+.light-mode .stat-card.purple {
+  background: #f5efff;
+  border-color: #d3bdf5;
+}
+
+.light-mode .map-tab {
+  color: #52647c;
+}
+
+.light-mode .map-tab.active {
+  color: #ffffff;
+}
+
+.light-mode .map-open-link {
+  color: #0b6fd8;
+}
+
+.light-mode .map-legend,
+.light-mode .map-disclaimer,
+.light-mode .map-toast {
+  color: #eaf2ff;
+}
+
+.light-mode .alert-panel {
+  background: #fff1f2;
+  border-color: #f3b4bc;
+  color: #10223b;
+}
+
+.light-mode .alert-meta {
+  color: #7a5a63;
+}
+
+.light-mode .alert-advice {
+  background: #fbd9dd;
+  color: #7c1d29;
+}
+
+.light-mode .quick-action {
+  color: #ffffff;
+}
+
+.light-mode .check-items label {
+  color: #24364f;
+}
+
+.light-mode .check-items input:checked + span {
+  color: #72849e;
+}
+
+.light-mode .progress-row {
+  color: #5b6e88;
+}
+
+.light-mode .progress-track {
+  background: #dce7f5;
+}
+
+.light-mode .resource-info p {
+  color: #52647c;
+}
+
+.light-mode .help-panel p {
+  color: #33475f;
+}
+
+.light-mode .helpline-button {
+  background: #eaf3ff;
+  border-color: #1478f8;
+  color: #0b3a75;
+}
+
+.light-mode .modal {
+  color: #f4f7ff;
+}
+
+.light-mode .volunteer-count,
+.light-mode .volunteer-intro {
+  color: #52647c;
+}
+
+.light-mode .volunteer-count strong {
+  color: #0b6fd8;
+}
+
+.light-mode .volunteer-status {
+  color: #0a8a63;
+}
+
+.light-mode .volunteer-form input {
+  background: #ffffff;
+  border-color: #c9d8e9;
+  color: #10223b;
+}
+
+.light-mode .volunteer-form input::placeholder {
+  color: #7b8fa9;
 }
 
 /* RESPONSIVE DESIGN */
