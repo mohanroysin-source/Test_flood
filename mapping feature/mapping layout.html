@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="mapping.css">
+    <title>MAPPING</title>
+    <link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+</head>
+<body>
+    <div class="app-shell">
+<!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#home">
+      <span class="brand-mark">🛡️</span>
+      <span>
+        <strong>Flood<span>Guard</span></strong>
+        <small>Stay Informed. Stay Safe.<br>Be Prepared.</small>
+      </span>
+    </a>
+
+    <nav class="main-nav">
+      <a class="nav-link" href="#home">⌂ Home</a>
+    <a class="nav-link" href="#map">📍 Live Map</a>
+      <a class="nav-link" href="#alerts">♟ Alerts <b></b></a>
+      <a class="nav-link" href="#resources">⬡ Resources</a>
+      <a class="nav-link" href="#checklist">☑ Checklist</a>
+      <a class="nav-link" href="#volunteers">♟ Volunteer Panel</a>
+      <a class="nav-link" href="#about">ⓘ About</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="together-art">
+        <div class="heart">♥</div>
+        <strong>Together<br>We Stay Strong</strong>
+        <div class="wave"></div>
+      </div>
+    </div>
+  </aside>
+  <!--main section-->
+  <main class="main-content" id="home">
+ <header class="topbar">
+      <button class="mobile-menu" id="menuToggle">☰</button>
+
+      <div class="live-status">
+        <i></i> <b>Live</b>
+        <span>· Last Updated: <span id="lastUpdated">Loading...</span></span>
+      </div>
+
+      <div class="top-actions">
+          
+        <input type="text" class="location-pill" id="locationButton" placeholder="📍 Bokaro, Jharkhand"/>
+        
+        <label class="toggle">
+        <input type="checkbox" id="toggle">
+        <span class="slider"></span>
+    </label>
+        <button class="avatar">♙</button>
+      </div>
+    </header>
+
+<!-- LIVE FLOOD MONITORING -->
+<section class="monitoring-section" id="map">
+
+    <div class="section-heading">
+        <div>
+            <h1>Live Flood Monitoring</h1>
+            <p>Monitor rainfall, water levels and affected localities.</p>
+        </div>
+
+        <span class="demo-badge">● DEMO DATA</span>
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="monitoring-stats">
+
+        <div class="monitor-card">
+            <span>🌧️ Rainfall</span>
+            <h2 id="rainfall">-- mm</h2>
+            <small>Last 24 hours</small>
+        </div>
+
+        <div class="monitor-card">
+            <span>🌊 Water Level</span>
+            <h2 id="waterLevel">-- m</h2>
+            <small>Monitoring station</small>
+        </div>
+
+        <div class="monitor-card">
+            <span>⚠️ Flood Severity</span>
+            <h2 id="severity">--</h2>
+            <small>Sample classification</small>
+        </div>
+
+        <div class="monitor-card">
+            <span>📍 Affected Zones</span>
+            <h2 id="affectedZones">--</h2>
+            <small>Simulated zones</small>
+        </div>
+
+    </div>
+
+    <!-- MAP -->
+    <div class="map-panel">
+
+        <div class="map-heading">
+            <div>
+                <h2>Geographical Flood Map</h2>
+                <p>Explore flood-affected localities</p>
+            </div>
+
+            <select id="mapFilter">
+                <option value="all">All Zones</option>
+                <option value="high">High Risk</option>
+                <option value="moderate">Moderate Risk</option>
+                <option value="low">Low Risk</option>
+            </select>
+        </div>
+
+        <div id="map"></div>
+
+        <div class="map-legend">
+            <span><i class="low"></i> Low</span>
+            <span><i class="moderate"></i> Moderate</span>
+            <span><i class="high"></i> High</span>
+        </div>
+
+        <p class="map-disclaimer">
+            Demo only. Highlighted areas and measurements are simulated,
+            not verified flood conditions.
+        </p>
+
+    </div>
+
+</section>
+
+  </main>
+
+
+
+
+
+    </div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="mapping.js"></script>
+</body>
+</html>

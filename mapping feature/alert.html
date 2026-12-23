@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="mapping.css">
+    <title>MAPPING</title>
+    <link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+</head>
+<body>
+    <div class="app-shell">
+<!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#home">
+      <span class="brand-mark">🛡️</span>
+      <span>
+        <strong>Flood<span>Guard</span></strong>
+        <small>Stay Informed. Stay Safe.<br>Be Prepared.</small>
+      </span>
+    </a>
+
+    <nav class="main-nav">
+      <a class="nav-link" href="#home">⌂ Home</a>
+    <a class="nav-link" href="#map">📍 Live Map</a>
+      <a class="nav-link" href="#alerts">♟ Alerts <b></b></a>
+      <a class="nav-link" href="#resources">⬡ Resources</a>
+      <a class="nav-link" href="#checklist">☑ Checklist</a>
+      <a class="nav-link" href="#volunteers">♟ Volunteer Panel</a>
+      <a class="nav-link" href="#about">ⓘ About</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="together-art">
+        <div class="heart">♥</div>
+        <strong>Together<br>We Stay Strong</strong>
+        <div class="wave"></div>
+      </div>
+    </div>
+  </aside>
+  <!--main section-->
+  <main class="main-content" id="home">
+ <header class="topbar">
+      <button class="mobile-menu" id="menuToggle">☰</button>
+
+      <div class="live-status">
+        <i></i> <b>Live</b>
+        <span>· Last Updated: <span id="lastUpdated">Loading...</span></span>
+      </div>
+
+      <div class="top-actions">
+        <button class="location-pill" id="locationButton">
+          📍 Bokaro, Jharkhand ⌄
+        </button>
+        <label class="toggle">
+        <input type="checkbox" id="toggle">
+        <span class="slider"></span>
+    </label>
+        <button class="avatar">♙</button>
+      </div>
+    </header>
+
+
+<script src="mapping.js"></script>
+</body>
+</html>

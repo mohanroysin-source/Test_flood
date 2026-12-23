@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FloodGuard Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#home">
+      <span class="brand-mark">🛡️</span>
+      <span>
+        <strong>Flood<span>Guard</span></strong>
+        <small>Stay Informed. Stay Safe.<br>Be Prepared.</small>
+      </span>
+    </a>
+
+    <nav class="main-nav">
+      <a class="nav-link active" href="#home">⌂ Home</a>
+      <a class="nav-link" href="#map">📍 Live Map</a>
+      <a class="nav-link" href="#alerts">♟ Alerts <b>2</b></a>
+      <a class="nav-link" href="#resources">⬡ Resources</a>
+      <a class="nav-link" href="#checklist">☑ Checklist</a>
+      <a class="nav-link" href="#volunteers">♟ Volunteer Panel</a>
+      <a class="nav-link" href="#about">ⓘ About</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="together-art">
+        <div class="heart">♥</div>
+        <strong>Together<br>We Stay Strong</strong>
+        <div class="wave"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="home">
+
+    <header class="topbar">
+      <button class="mobile-menu" id="menuToggle">☰</button>
+
+      <div class="live-status">
+        <i></i> <b>Live</b>
+        <span>· Last Updated: <span id="lastUpdated">Loading...</span></span>
+      </div>
+
+      <div class="top-actions">
+        <button class="location-pill" id="locationButton">
+          📍 Bokaro, Jharkhand ⌄
+        </button>
+        <label class="toggle">
+        <input type="checkbox" id="toggle">
+        <span class="slider"></span>
+    </label>
+        <button class="avatar">♙</button>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Flood<span>Guard</span></h1>
+        <h2>Neighbourhood Flood Intelligence & Response Platform</h2>
+
+        <p class="hero-description">
+          Get real-time flood updates, view affected areas,<br>
+          and find the right actions — all in one place.
+        </p>
+
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="#map">
+            🗺 View Live Map →
+          </a>
+
+          <button class="btn btn-outline" id="replayButton">
+            ▶ Replay Past Alert
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-slogan">
+          Be Prepared...<br>
+          <span>Be Safe...</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="stat-grid">
+
+      <article class="stat-card red">
+        <span class="stat-icon">⚠</span>
+        <div>
+          <strong>04</strong>
+          <small>Affected Zones</small>
+        </div>
+      </article>
+
+      <article class="stat-card blue">
+        <span class="stat-icon">♟</span>
+        <div>
+          <strong>02</strong>
+          <small>Active Alerts</small>
+        </div>
+      </article>
+
+      <article class="stat-card green">
+        <span class="stat-icon">⌂</span>
+        <div>
+          <strong>03</strong>
+          <small>Relief Centres</small>
+        </div>
+      </article>
+
+      <article class="stat-card purple">
+        <span class="stat-icon">♟</span>
+        <div>
+          <strong>12</strong>
+          <small>Registered Volunteers</small>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- DASHBOARD -->
+    <section class="dashboard-grid">
+
+      <!-- MAP -->
+      <article class="panel map-panel" id="map">
+
+        <div class="panel-heading">
+          <h3>🗺 Flood Situation Map</h3>
+
+          <div class="map-tabs">
+            <button class="map-tab active" data-layer="zones">Flood Zones</button>
+            <button class="map-tab" data-layer="shelters">Shelters</button>
+            <button class="map-tab" data-layer="hospitals">Hospitals</button>
+            <button class="map-tab" data-layer="water">Water Levels</button>
+          </div>
+        </div>
+
+        <div class="map-stage" id="mapStage">
+
+          <div class="map-image"></div>
+
+          <svg class="zone-overlay" viewBox="0 0 900 430"
+               preserveAspectRatio="none">
+
+            <path class="zone low"
+              d="M180 80 L300 25 440 48 490 130 430 220 250 250 150 180Z"/>
+
+            <path class="zone moderate"
+              d="M90 190 L180 80 250 250 430 220 500 320 300 390 120 330Z"/>
+
+            <path class="zone high"
+              d="M250 125 L430 80 540 140 510 270 370 320 220 250Z"/>
+
+            <path class="river"
+              d="M520 -10 C490 75 600 100 560 175 S650 270 720 250 S820 300 900 260"/>
+
+          </svg>
+
+          <div class="map-marker shelter m1">⌂</div>
+          <div class="map-marker hospital m2">✚</div>
+          <div class="map-marker shelter m3">⌂</div>
+          <div class="map-marker hospital m4">✚</div>
+          <div class="map-marker volunteer m5">♟</div>
+          <div class="map-marker volunteer m6">♟</div>
+
+          <div class="risk-label">⚠ High Risk</div>
+
+          <div class="map-zoom">
+            <button id="zoomIn">+</button>
+            <button id="zoomOut">−</button>
+          </div>
+
+          <button class="layers-button" id="layersButton">▱</button>
+
+          <div class="map-legend">
+            <span><i class="dot high-dot"></i>High Impact</span>
+            <span><i class="dot moderate-dot"></i>Moderate Impact</span>
+            <span><i class="dot low-dot"></i>Low Impact</span>
+          </div>
+
+          <div class="map-disclaimer">
+            ⓘ Demo Map – Not Real-Time Data
+          </div>
+
+          <div class="map-toast" id="mapToast"></div>
+
+        </div>
+      </article>
+
+      <!-- ALERTS AND ACTIONS -->
+      <aside class="right-column">
+
+        <article class="panel alert-panel" id="alerts">
+          <div class="alert-heading">
+            <span>⚠</span>
+            <strong>Latest Alert</strong>
+            <b>SIMULATED</b>
+          </div>
+
+          <h3>Water-level rise reported in Demo Locality A</h3>
+
+          <p class="alert-meta">
+            ◷ 2 hours ago · Source: IMD (Simulated)
+          </p>
+
+          <div class="alert-advice">
+            ⚠ Avoid low-lying areas and follow official instructions.
+          </div>
+        </article>
+
+        <article class="panel quick-panel">
+          <h3>⚡ Quick Actions</h3>
+
+          <div class="quick-grid">
+            <a class="quick-action action-blue" href="#checklist">
+              ▣ View Checklist
+            </a>
+
+            <a class="quick-action action-green" href="#resources">
+              📍 Find Nearest Shelter
+            </a>
+
+            <a class="quick-action action-orange" href="#help">
+              ☎ Emergency Contacts
+            </a>
+
+            <a class="quick-action action-purple" href="#volunteers">
+              ♟ Join as Volunteer
+            </a>
+          </div>
+        </article>
+
+      </aside>
+    </section>
+
+    <!-- BOTTOM CARDS -->
+    <section class="bottom-grid">
+
+      <!-- CHECKLIST -->
+      <article class="panel checklist-panel" id="checklist">
+
+        <div class="section-heading">
+          <h3>✓ Be Prepared – Safety Checklist</h3>
+          <a href="#checklist">View All →</a>
+        </div>
+
+        <div class="checklist-content">
+          <div class="check-items">
+
+            <label>
+              <input type="checkbox">
+              <span>Keep essential documents in a waterproof bag</span>
+            </label>
+
+            <label>
+              <input type="checkbox">
+              <span>Store drinking water and dry food</span>
+            </label>
+
+            <label>
+              <input type="checkbox">
+              <span>Follow official alerts</span>
+            </label>
+
+            <label>
+              <input type="checkbox">
+              <span>Keep a torch and charged power bank</span>
+            </label>
+
+          </div>
+        </div>
+
+        <div class="progress-row">
+          <span id="checkProgress">0 of 4 completed</span>
+          <div class="progress-track">
+            <i id="progressBar"></i>
+          </div>
+        </div>
+
+      </article>
+
+      <!-- RESOURCES -->
+      <article class="panel resources-panel" id="resources">
+
+        <div class="section-heading">
+          <h3>📍 Nearby Resources</h3>
+          <a href="#resources">View Map →</a>
+        </div>
+
+        <div class="resource-item">
+          <div class="resource-photo"></div>
+
+          <div class="resource-info">
+            <strong>Central Relief Camp</strong>
+            <p>2.3 km · Bokaro Steel City</p>
+            <p class="rating">★ 4.6 (120 reviews)</p>
+            <b class="open-tag">Open</b>
+          </div>
+        </div>
+
+      </article>
+
+      <!-- HELP -->
+      <article class="panel help-panel" id="help">
+
+        <h3>☎ Need Help?</h3>
+
+        <p>
+          Call <strong>112</strong> for emergency assistance
+          or contact local authorities.
+        </p>
+
+        <a class="helpline-button" href="tel:112">
+          ☎ Emergency Helpline
+        </a>
+
+      </article>
+
+    </section>
+
+    <footer id="about">
+      FloodGuard Demo Interface · Always follow verified government advisories.
+    </footer>
+
+  </main>
+</div>
+
+<!-- REPLAY MODAL -->
+<div class="modal-backdrop" id="replayModal">
+  <div class="modal">
+
+    <button class="modal-close" id="closeModal">×</button>
+
+    <span class="modal-kicker">DEMO MODE</span>
+
+    <h2>Replay a past flood alert</h2>
+
+    <p>
+      This demonstration replays a simulated neighbourhood warning.
+      It is not a live emergency feed.
+    </p>
+
+    <div class="replay-timeline">
+      <span>Alert issued</span>
+      <i></i>
+      <span>Area highlighted</span>
+      <i></i>
+      <span>Safety action</span>
+    </div>
+
+    <button class="btn btn-primary" id="startReplay">
+      Start Replay →
+    </button>
+
+    <p class="replay-status" id="replayStatus"></p>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
